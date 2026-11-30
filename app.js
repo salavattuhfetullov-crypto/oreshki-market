@@ -1,49 +1,75 @@
-const products = {
-  pistachio: {
-    name: 'Фисташки',
-    description: 'Раскройте светлую скорлупу — внутри зелёное ядро с мягким вкусом. На витрине есть солёные фисташки.',
-    flavour: 'Солёный, с лёгкой сладостью'
-  },
-  hazelnut: {
-    name: 'Фундук',
-    description: 'Круглые очищенные ядра. Обжарка подчёркивает их сладость и даёт тёплый аромат. Хороши сами по себе и в паре с шоколадом.',
-    flavour: 'Насыщенный, чуть сладковатый'
-  },
-  peanut: {
-    name: 'Арахис',
-    description: 'На витрине можно увидеть и ядра в красноватой кожице, и светлый бланшированный арахис. Выбирайте для перекуса или домашней ореховой пасты.',
-    flavour: 'Мягкий, с бобовой нотой'
-  }
-};
+(() => {
+  const products = {
+    pistachio: {
+      name: 'Фисташки',
+      kind: 'В скорлупе',
+      description: 'Под тонкой солёной скорлупой — зелёное ядро с лёгкой сладостью. На нашей витрине рядом лежат фисташки из Ирана и США.',
+      imageDescription: 'Фисташки в светлой скорлупе с зелёными ядрами'
+    },
+    hazelnut: {
+      name: 'Фундук',
+      kind: 'Обжаренный',
+      description: 'У обжаренного фундука тёплый аромат и сладковатая сердцевина. В лавке его продают очищенным, так что можно сразу брать горсть.',
+      imageDescription: 'Целые ядра фундука и половинки со светлой сердцевиной'
+    },
+    peanut: {
+      name: 'Арахис',
+      kind: 'Очищенный',
+      description: 'С красной кожицей или без, жареный, сырой или солёный. На полке легко сравнить все четыре вида и выбрать свой.',
+      imageDescription: 'Арахис в скорлупе и очищенные ядра в красной кожице'
+    }
+  };
+  const tabs = [...document.querySelectorAll('[data-choice]')];
+  const panel = document.getElementById('choice-panel');
+  const photo = document.getElementById('choice-photo');
+  const preferences = window.oreshkiCookies;
+  let selected = 'pistachio';
 
-const detail = document.getElementById('detail');
-const detailImage = document.getElementById('detail-image');
-document.querySelectorAll('[data-product]').forEach(button => {
-  button.addEventListener('click', () => {
-    const id = button.dataset.product;
+  function showProduct(id) {
+    if (!Object.hasOwn(products, id)) return;
+    selected = id;
+    for (const tab of tabs) {
+      const active = tab.dataset.choice === id;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    }
     const product = products[id];
-    detailImage.src = 'assets/' + id + '.webp';
-    document.getElementById('detail-title').textContent = product.name;
-    document.getElementById('detail-desc').textContent = product.description;
-    document.getElementById('detail-flavour').textContent = product.flavour;
-    detail.showModal();
-  });
-});
-detail.querySelector('.close').addEventListener('click', () => detail.close());
-detail.addEventListener('click', event => {
-  if (event.target !== detail) return;
-  const bounds = detail.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right ||
-      event.clientY < bounds.top || event.clientY > bounds.bottom) detail.close();
-});
+    panel.dataset.product = id;
+    panel.setAttribute('aria-labelledby', 'choose-' + id);
+    photo.src = 'assets/' + id + '.webp';
+    photo.alt = product.imageDescription;
+    document.getElementById('choice-name').textContent = product.name;
+    document.getElementById('choice-kind').textContent = product.kind;
+    document.getElementById('choice-desc').textContent = product.description;
+  }
 
-const photo = document.getElementById('store-photo');
-const choices = document.querySelectorAll('[data-photo]');
-choices.forEach(button => {
-  button.addEventListener('click', () => {
-    const storefront = button.dataset.photo === 'shop';
-    photo.src = storefront ? 'assets/shop.webp' : 'assets/bins.webp';
-    photo.alt = storefront ? 'Вход в лавку под ярко-жёлтой вывеской «Орешки»' : 'Фисташки, фундук и несколько видов арахиса в деревянных секциях витрины';
-    choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+  function syncShelf() {
+    document.dispatchEvent(new CustomEvent('shelf:select', {detail: {product: selected}}));
+  }
+
+  for (const [index, tab] of tabs.entries()) {
+    tab.addEventListener('click', () => {
+      showProduct(tab.dataset.choice);
+      syncShelf();
+      preferences.saveProduct(selected);
+    });
+    tab.addEventListener('keydown', event => {
+      const offsets = {ArrowLeft: -1, ArrowRight: 1, Home: -index, End: tabs.length - 1 - index};
+      if (!Object.hasOwn(offsets, event.key)) return;
+      event.preventDefault();
+      const next = tabs[(index + offsets[event.key] + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
+    });
+  }
+  document.addEventListener('shelf:change', event => {
+    showProduct(event.detail.product);
+    preferences.saveProduct(selected);
   });
-});
+  window.addEventListener('oreshki:consentchange', event => {
+    if (event.detail.allowsPreferences) preferences.saveProduct(selected);
+  });
+
+  showProduct(preferences.getProduct() || selected);
+  syncShelf();
+})();

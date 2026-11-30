@@ -1,0 +1,45 @@
+.cookie-panel {
+  position: fixed;
+  z-index: 15;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: min(25rem, calc(100% - 2rem));
+  max-height: 75vh;
+  max-height: 75dvh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 1rem 1.15rem 1.1rem;
+  background: #f6f3e8;
+  color: #102c20;
+  border: 1px solid #819080;
+  border-radius: 1rem;
+  box-shadow: 0 5px 30px #09231a36;
+  font-family: var(--body, 'Manrope', Arial, sans-serif);
+  text-align: start;
+}
+.cookie-panel[hidden] { display: none; }
+.cookie-panel h2 {
+  margin: 0 0 .35rem;
+  color: inherit;
+  font: 700 1.16rem/1.2 var(--body, 'Manrope', Arial, sans-serif);
+  text-transform: none;
+  letter-spacing: -.02em;
+}
+.cookie-panel p { margin: 0; color: inherit; font-size: .91rem; line-height: 1.42; }
+.cookie-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: .4rem; margin-top: .75rem; }
+.cookie-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 2.75rem;
+  padding: .5rem .8rem;
+  border: 1px solid #536650;
+  border-radius: 1.6rem;
+  background: transparent;
+  color: #102c20;
+  font: 700 .86rem/1.25 var(--body, 'Manrope', Arial, sans-serif);
+  cursor: pointer;
+}
+.cookie-actions button:hover, .cookie-actions button[aria-pressed="true"] { background: #e5ebd2; }
+.cookie-actions button:focus-visible { outline: 3px solid #96502e; outline-offset: 2px; }

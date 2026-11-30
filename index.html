@@ -15,55 +15,118 @@
   <meta property="og:url" content="https://salavattuhfetullov-crypto.github.io/oreshki-market/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="shelf.css">
+  <link rel="stylesheet" href="cookies.css">
+  <script src="cookies.js" defer></script>
+  <script src="hero.js" defer></script>
+  <script src="shelf.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
-  <a class="skip" href="#catalog">К ассортименту</a>
+  <a class="skip" href="#selection">К ассортименту</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="nut" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M11 39C2 29 10 12 31 5c0 12-8 28-20 34Z"/><path d="M15 41c6-12 20-19 27-30 3 21-8 33-27 30Z"/><path d="M12 38c1-9 8-21 14-26"/></g></symbol>
     <symbol id="phone" viewBox="0 0 24 24"><path d="m7.5 3 3 4.8-2.4 2.4c1 2.4 3.4 4.8 5.8 5.8l2.4-2.4 4.7 3c.5.3.6 1 .3 1.5l-1.5 2.2c-.5.8-1.4 1.1-2.3 1C10.4 20 4 13.7 2.8 6.6c-.2-.9.2-1.8.9-2.3l2.3-1.5c.5-.3 1.2-.2 1.5.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-    <symbol id="shop-icon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v9h16v-9M3 7l2-4h14l2 4v2a3 3 0 0 1-4.5 2 3 3 0 0 1-4.5 0 3 3 0 0 1-4.5 0A3 3 0 0 1 3 9V7Zm0 0h18M8 20v-6h5v6"/></g></symbol>
   </svg>
   <header class="header" id="top"><div class="shell navrow">
     <a class="brand" href="#top" aria-label="Орешки, на главную"><svg aria-hidden="true"><use href="#nut"/></svg>ОРЕШКИ</a>
-    <nav class="navlinks" aria-label="Навигация"><a href="#catalog">Ассортимент</a><a href="#store">Наша лавка</a><a href="#contacts">Контакты</a></nav>
+    <nav class="navlinks" aria-label="Навигация"><a href="#selection">Ассортимент</a><a href="#shelf">Витрина</a><a href="#contacts">Контакты</a></nav>
     <a class="phone" href="tel:+79870066618"><svg aria-hidden="true"><use href="#phone"/></svg><span>+7 987 006-66-18</span></a>
   </div></header>
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-art"><source media="(max-width: 650px)" srcset="assets/hero-small.webp"><img src="assets/hero.webp" alt="Зелёное ядро фисташки между раскрытыми створками скорлупы" fetchpriority="high" width="1536" height="1024"></picture>
-      <div class="hero-shade"></div>
-      <div class="shell hero-inner"><div class="hero-copy">
-        <p class="kicker"><span class="rule"></span> Ореховая лавка</p>
-        <h1 id="hero-title">ВСЯ СУТЬ<br><em>В ЯДРЕ.</em></h1>
-        <p class="intro">Фисташки, фундук и арахис на развес.<br>Выбирайте, чем хрустеть сегодня.</p>
-        <a class="cta" href="#catalog">Смотреть ассортимент</a>
+<section class="crack-hero" aria-labelledby="hero-title" data-crack-hero>
+  <div class="crack-layout">
+    <div class="crack-copy">
+      <p class="crack-kicker"><span aria-hidden="true"></span>Ореховая лавка</p>
+      <h1 id="hero-title">ВСЯ СУТЬ<br><em>В ЯДРЕ.</em></h1>
+      <p class="crack-intro">Фисташки, фундук и арахис на развес.<br>Проведите по фисташке в сторону, чтобы раскрыть скорлупу.</p>
+      <a class="crack-catalog" href="#selection">Выбрать орехи</a>
+    </div>
+    <div class="crack-stage">
+      <picture class="crack-open" aria-hidden="true"><source media="(max-width:650px)" srcset="assets/hero-small.webp"><img src="assets/hero.webp" width="1536" height="1024" alt="" draggable="false"></picture>
+      <div class="crack-closed" aria-hidden="true">
+        <div class="crack-orbit"></div>
+        <img class="crack-satellite crack-far" src="assets/flying-pistachio.webp" alt="" draggable="false">
+        <img class="crack-satellite crack-near" src="assets/flying-pistachio.webp" alt="" draggable="false">
+        <div class="crack-object">
+          <img class="crack-half crack-left" src="assets/shell.webp" alt="" fetchpriority="high" draggable="false">
+          <img class="crack-half crack-right" src="assets/shell.webp" alt="" draggable="false">
+        </div>
       </div>
-      <div class="sticker" aria-label="На развес"><div><svg aria-hidden="true"><use href="#nut"/></svg><b>НА РАЗВЕС</b></div></div>
+      <button class="crack-control" type="button" aria-label="Раскрыть фисташку" hidden>
+        <span class="crack-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="m13.5 2-5 10h4l-2 10 6-13h-4z" stroke-linejoin="round"/></svg><span data-crack-label>Раскрыть фисташку</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+<section id="selection" class="selection" aria-labelledby="choice-heading">
+  <div class="shell">
+    <div class="choice-head" id="catalog">
+      <h2 id="choice-heading">ВЫБЕРИТЕ ОРЕХ</h2>
+      <div class="choice-tabs" role="tablist" aria-label="Вид орехов">
+        <button type="button" id="choose-pistachio" role="tab" data-choice="pistachio" aria-selected="true" aria-controls="choice-panel">Фисташки</button>
+        <button type="button" id="choose-hazelnut" role="tab" data-choice="hazelnut" aria-selected="false" aria-controls="choice-panel" tabindex="-1">Фундук</button>
+        <button type="button" id="choose-peanut" role="tab" data-choice="peanut" aria-selected="false" aria-controls="choice-panel" tabindex="-1">Арахис</button>
       </div>
-    </section>
-    <div class="ribbon" aria-hidden="true"><div class="ribbon-track"><div>ФИСТАШКИ <i>✳</i> ФУНДУК <i>✳</i> АРАХИС <i>✳</i> ОРЕШКИ НА РАЗВЕС <i>✳</i></div><div>ФИСТАШКИ <i>✳</i> ФУНДУК <i>✳</i> АРАХИС <i>✳</i> ОРЕШКИ НА РАЗВЕС <i>✳</i></div><div>ФИСТАШКИ <i>✳</i> ФУНДУК <i>✳</i> АРАХИС <i>✳</i> ОРЕШКИ НА РАЗВЕС <i>✳</i></div></div></div>
-    <section class="catalog shell" id="catalog" aria-labelledby="catalog-title">
-      <p class="kicker dark"><span class="rule"></span> Ассортимент</p>
-      <div class="section-head"><h2 id="catalog-title">НА ВИТРИНЕ</h2><p>Три разных вкуса.<br> Выберите орех, чтобы узнать о нём больше.</p></div>
-      <div class="cards">
-        <button type="button" class="card pistachio" data-product="pistachio" aria-haspopup="dialog"><img src="assets/pistachio.webp" width="520" height="650" alt="" loading="lazy"><span class="cardfoot"><span><small>В скорлупе</small><strong>Фисташки</strong></span><span class="plus" aria-hidden="true">+</span></span></button>
-        <button type="button" class="card hazelnut" data-product="hazelnut" aria-haspopup="dialog"><img src="assets/hazelnut.webp" width="520" height="650" alt="" loading="lazy"><span class="cardfoot"><span><small>Обжаренный</small><strong>Фундук</strong></span><span class="plus" aria-hidden="true">+</span></span></button>
-        <button type="button" class="card peanut" data-product="peanut" aria-haspopup="dialog"><img src="assets/peanut.webp" width="520" height="650" alt="" loading="lazy"><span class="cardfoot"><span><small>Очищенный</small><strong>Арахис</strong></span><span class="plus" aria-hidden="true">+</span></span></button>
+    </div>
+    <div class="choice-panel" id="choice-panel" role="tabpanel" aria-labelledby="choose-pistachio" data-product="pistachio">
+      <img id="choice-photo" src="assets/pistachio.webp" width="722" height="724" alt="Фисташки в светлой скорлупе с зелёными ядрами" loading="lazy">
+      <div class="choice-copy">
+        <p id="choice-kind" class="choice-kind">В скорлупе</p>
+        <h3 id="choice-name">Фисташки</h3>
+        <p id="choice-desc">Под тонкой солёной скорлупой — зелёное ядро с лёгкой сладостью. На нашей витрине рядом лежат фисташки из Ирана и США.</p>
+        <a href="#shelf" id="to-shelf" class="cta">Показать на витрине</a>
       </div>
-    </section>
-    <section class="store" id="store" aria-labelledby="store-title"><div class="shell store-grid">
-      <div><p class="kicker dark"><span class="rule"></span> Наша лавка</p><h2 id="store-title">ПОД ЖЁЛТОЙ<br>ВЫВЕСКОЙ</h2><p class="store-text">Вот так выглядят «Орешки». За жёлтой вывеской — ряды орехов на развес. Можно взять горсть любимых фисташек или выбрать сразу несколько вкусов.</p>
-      <div class="photo-controls" role="group" aria-label="Фотографии лавки"><button type="button" data-photo="shop" aria-pressed="true">Вывеска</button><button type="button" data-photo="bins" aria-pressed="false">Витрина</button></div></div>
-      <figure class="shop-frame"><img id="store-photo" src="assets/shop.webp" alt="Вход в лавку под ярко-жёлтой вывеской «Орешки»" width="1280" height="720" loading="lazy"></figure>
-    </div></section>
-    <section class="contact" id="contacts" aria-labelledby="contact-title"><div class="shell contact-inner">
-      <div><p class="kicker"><span class="rule"></span> Контакты</p><h2 id="contact-title">ЧТО СЕГОДНЯ<br>В НАЛИЧИИ?</h2><p>Позвоните в лавку, чтобы уточнить цены и выбрать орехи.</p></div>
-      <a class="contact-phone" href="tel:+79870066618"><svg aria-hidden="true"><use href="#phone"/></svg>+7 987 006-66-18</a>
-    </div></section>
+    </div>
+  </div>
+</section>
+<section class="shelf" id="shelf" aria-labelledby="shelf-heading">
+  <div class="shell">
+    <div class="shelf-heading">
+      <div><p class="kicker dark"><span class="rule"></span> Из нашей лавки</p><h2 id="shelf-heading">У ПРИЛАВКА</h2></div>
+      <p>Выберите орех и посмотрите, в каком отделении он лежит.</p>
+    </div>
+    <div class="shelf-categories" role="group" aria-label="Выбрать орех" hidden>
+      <button type="button" data-shelf-category="pistachio" aria-pressed="true">Фисташки</button>
+      <button type="button" data-shelf-category="hazelnut" aria-pressed="false">Фундук</button>
+      <button type="button" data-shelf-category="peanut" aria-pressed="false">Арахис</button>
+    </div>
+    <div class="shelf-layout">
+      <figure class="shelf-figure">
+        <div class="shelf-image">
+          <img src="assets/bins.webp" width="1280" height="720" loading="lazy" alt="Деревянные отделения с фундуком и фисташками на верхней полке и несколькими видами арахиса внизу">
+          <div class="shelf-points" role="group" aria-label="Отделения на фотографии"></div>
+        </div>
+        <figcaption>Цены на фото указаны за 100 г. Сегодняшние цены и наличие можно уточнить в лавке.</figcaption>
+      </figure>
+      <div class="shelf-panel">
+        <h3 class="shelf-category-title">На полках</h3>
+        <div class="shelf-options" role="group" aria-label="Орехи на витрине">
+          <button type="button" data-bin="iran" data-group="pistachio" data-x="38" data-y="36"><span><strong>Солёные, Иран</strong><small>Фисташки в скорлупе</small></span><b>150 ₽</b></button>
+          <button type="button" data-bin="usa" data-group="pistachio" data-x="60" data-y="32"><span><strong>Солёные, США</strong><small>Фисташки в скорлупе</small></span><b>160 ₽</b></button>
+          <button type="button" data-bin="roasted-hazelnut" data-group="hazelnut" data-x="16" data-y="35"><span><strong>Обжаренный</strong><small>Очищенный фундук</small></span><b>135 ₽</b></button>
+          <button type="button" data-bin="salt" data-group="peanut" data-x="21" data-y="78"><span><strong>Солёный</strong><small>Очищенный арахис</small></span><b>35 ₽</b></button>
+          <button type="button" data-bin="raw" data-group="peanut" data-x="41" data-y="81"><span><strong>Сырой</strong><small>Арахис в красной кожице</small></span><b>32 ₽</b></button>
+          <button type="button" data-bin="roasted-peanut" data-group="peanut" data-x="59" data-y="77"><span><strong>Жареный</strong><small>Арахис в красной кожице</small></span><b>35 ₽</b></button>
+          <button type="button" data-bin="blanched" data-group="peanut" data-x="77" data-y="79"><span><strong>Бланшированный</strong><small>Арахис без кожицы</small></span><b>38 ₽</b></button>
+        </div>
+        <p class="shelf-selection" aria-live="polite" aria-atomic="true"></p>
+        <a class="shelf-call" href="tel:+79870066618">Уточнить наличие</a>
+      </div>
+    </div>
+    <div class="shelf-store" id="store">
+      <img src="assets/shop.webp" width="1280" height="720" loading="lazy" alt="Вход в лавку с жёлтой вывеской «Орешки»">
+      <div><h3>Под жёлтой вывеской</h3><p>Собираетесь в лавку? Позвоните, и мы подскажем, как нас найти.</p></div>
+      <a id="contacts" href="tel:+79870066618" aria-label="Позвонить в лавку по номеру +7 987 006-66-18">+7 987 006-66-18</a>
+    </div>
+  </div>
+</section>
   </main>
-  <footer><div class="shell footer-inner"><a href="#top" class="brand"><svg aria-hidden="true"><use href="#nut"/></svg>ОРЕШКИ</a><a href="#top" class="to-top">Вернуться наверх</a></div></footer>
-  <dialog id="detail" aria-labelledby="detail-title"><button class="close" type="button" aria-label="Закрыть карточку">×</button><div class="dialog-grid"><img id="detail-image" alt="" width="520" height="650"><div class="dialog-copy"><p class="kicker dark"><span class="rule"></span> На развес</p><h2 id="detail-title"></h2><p id="detail-desc"></p><div class="flavour"><small>Вкус</small><strong id="detail-flavour"></strong></div><a class="cta" href="tel:+79870066618"><svg aria-hidden="true"><use href="#phone"/></svg>Узнать наличие</a></div></div></dialog>
+  <footer><div class="shell footer-inner">
+    <a href="#top" aria-label="Орешки, на главную" class="brand"><svg aria-hidden="true"><use href="#nut"/></svg>ОРЕШКИ</a>
+    <div class="footer-actions"><button type="button" data-cookie-settings>Настройки cookie</button><a href="#top">Наверх</a></div>
+  </div></footer>
 </body>
 </html>

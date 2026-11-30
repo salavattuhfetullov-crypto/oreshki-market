@@ -1,0 +1,99 @@
+.crack-hero {
+  --crack: 1;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f8f5e9;
+  background: radial-gradient(ellipse at 72% 50%,#19452b 0,#092e1f 40%,#052216 81%);
+}
+.crack-layout {
+  width: min(89%,1440px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 43% minmax(0,1fr);
+  align-items: center;
+  min-height: clamp(485px,40vw,660px);
+}
+.crack-copy {position: relative;z-index: 2;padding: 38px 0 44px;pointer-events:none}
+.crack-copy a {pointer-events:auto}
+.crack-kicker {
+  display: flex;align-items:center;gap:11px;
+  font: 800 .81rem/1.5 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--lime);
+}
+.crack-kicker span {width:26px;height:2px;background:currentColor}
+.crack-copy h1 {
+  margin: 21px 0 22px;
+  font: 700 clamp(5.2rem,8.4vw,9.4rem)/.98 var(--display);
+  letter-spacing: -.052em;color:inherit;
+}
+.crack-copy h1 em {font-style:normal;color:var(--lime)}
+.crack-intro {font: 500 clamp(1rem,1.2vw,1.2rem)/1.55 var(--body)}
+.crack-catalog {
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  margin-top:26px;padding:12px 24px;border-radius:99px;color:var(--ink);background:var(--lime);
+  font:800 .98rem/1.4 var(--body);text-decoration:none;
+}
+.crack-catalog:hover {background:#f0ff84}
+.crack-stage {
+  position:relative;align-self:stretch;isolation:isolate;margin-right:max(-6vw,-98px);
+  user-select:none;-webkit-user-select:none;
+}
+.crack-open,.crack-closed,.crack-control {position:absolute;inset:0;width:100%;height:100%}
+.crack-open {
+  display:block;opacity:var(--crack);pointer-events:none;overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 15%);
+}
+.crack-open img {width:100%;height:100%;display:block;object-fit:cover;object-position:51% 48%}
+.crack-closed {opacity:calc(1 - var(--crack));pointer-events:none;overflow:visible}
+.crack-orbit {
+  position:absolute;width:83%;height:32%;top:36%;left:6%;border:1px solid #dcf6772c;
+  border-radius:50%;transform:rotate(-23deg);
+}
+.crack-object {
+  position:absolute;height:77%;max-width:58%;aspect-ratio:570/919;left:46%;top:44%;
+  transform:translate(-50%,-50%) rotate(23deg);filter:drop-shadow(10px 18px 16px #031e1570);
+}
+.crack-half {position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform-origin:50% 83%}
+.crack-left {
+  clip-path:inset(0 49.8% 0 0);
+  transform:translateX(calc(-58% * var(--crack))) rotate(calc(-32deg * var(--crack)));
+}
+.crack-right {
+  clip-path:inset(0 0 0 49.9%);
+  transform:translateX(calc(58% * var(--crack))) rotate(calc(32deg * var(--crack)));
+}
+.crack-satellite {position:absolute;height:auto;pointer-events:none}
+.crack-far {width:12%;right:9%;top:12%;transform:rotate(-35deg);filter:blur(.55px)}
+.crack-near {width:15%;left:-.5%;bottom:8%;transform:rotate(175deg);filter:blur(1.9px)}
+.crack-stage .crack-control {
+  display:grid;align-items:end;justify-items:center;padding:0 9% 22px 0;border:0;background:none;
+  box-sizing:border-box;touch-action:pan-y pinch-zoom;cursor:ew-resize;color:var(--cream);
+}
+.crack-stage .crack-control[hidden] {display:none}
+.crack-stage .crack-control:focus-visible {position:absolute;outline:0}
+.crack-action {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 17px;
+  border:1px solid #e3efc78c;border-radius:99px;background:#09281eea;
+  font:700 .87rem/1.25 var(--body);white-space:nowrap;transition:background .18s,color .18s;
+}
+.crack-action svg {width:18px;height:18px;color:var(--lime)}
+.crack-control:hover .crack-action {background:#28503b}
+.crack-control:focus-visible .crack-action {outline:3px solid var(--lime);outline-offset:4px}
+.crack-catalog:focus-visible {outline:3px solid white;outline-offset:4px}
+@media(max-width:720px) {
+  .crack-layout {width:90%;grid-template-columns:1fr;min-height:0}
+  .crack-copy {padding:30px 0 0}
+  .crack-copy h1 {font-size:clamp(3.9rem,13.2vw,5.8rem);margin:15px 0}
+  .crack-kicker {font-size:.75rem}
+  .crack-intro {font-size:1rem}
+  .crack-catalog {margin-top:17px;min-height:44px}
+  .crack-stage {margin:0 -5.56%;height:clamp(275px,67vw,380px)}
+  .crack-open {mask-image:linear-gradient(to bottom,transparent,#000 13%)}
+  .crack-open img {object-position:50% 46%}
+  .crack-object {height:76%;left:54%;top:41%}
+  .crack-orbit {width:72%;left:16%}
+  .crack-near {width:13%;left:14%;bottom:12%}
+  .crack-far {width:10%;right:10%;top:8%}
+  .crack-stage .crack-control {padding:0 0 14px}
+}
+@media(prefers-reduced-motion:reduce) {.crack-action {transition:none}}
