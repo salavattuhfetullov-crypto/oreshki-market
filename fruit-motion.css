@@ -1,0 +1,42 @@
+/* The section's scroll driver supplies a separate 0–1 position for each frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-motion .fruit-gallery {
+    --fruit-lift: clamp(14px, 1.8vw, 26px);
+  }
+
+  .scroll-motion .fruit-gallery .home-section-head h2 {
+    --heading-rest: calc(1 - var(--fruit-heading, 1));
+    transform: translateY(calc(10px * var(--heading-rest)));
+    opacity: calc(1 - .55 * var(--heading-rest));
+  }
+
+  .scroll-motion .fruit-grid > figure:nth-child(1) { --fruit-frame: var(--fruit-p0, 1); }
+  .scroll-motion .fruit-grid > figure:nth-child(2) { --fruit-frame: var(--fruit-p1, 1); }
+  .scroll-motion .fruit-grid > figure:nth-child(3) { --fruit-frame: var(--fruit-p2, 1); }
+
+  .scroll-motion .fruit-gallery .fruit-grid > figure {
+    --fruit-rest: calc(1 - var(--fruit-frame, 1));
+    transform: translateY(calc(var(--fruit-lift) * var(--fruit-rest)));
+  }
+
+  .scroll-motion .fruit-gallery .fruit-grid img {
+    /* Reveal the photograph within its own box. Keep the caption outside the mask. */
+    clip-path: inset(0 calc(3% * var(--fruit-rest)) calc(68% * var(--fruit-rest)));
+    transform: scale(calc(1 - .072 * var(--fruit-rest)));
+    transform-origin: 50% 30%;
+    opacity: calc(1 - .84 * var(--fruit-rest));
+  }
+
+  .scroll-motion .fruit-gallery .fruit-grid figcaption {
+    transform: translateY(calc(4px * var(--fruit-rest)));
+    opacity: calc(1 - .63 * var(--fruit-rest));
+  }
+}
+
+@media (max-width: 670px) and (prefers-reduced-motion: no-preference) {
+  .scroll-motion .fruit-gallery { --fruit-lift: 11px; }
+  .scroll-motion .fruit-gallery .fruit-grid img {
+    clip-path: inset(0 calc(2% * var(--fruit-rest)) calc(52% * var(--fruit-rest)));
+    transform: scale(calc(1 - .045 * var(--fruit-rest)));
+  }
+}

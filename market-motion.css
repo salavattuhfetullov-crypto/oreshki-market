@@ -1,0 +1,64 @@
+.market-photo-slot { min-width: 0; }
+.market-photo-window { position: relative; display: block; overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-motion .poster {
+    --poster-drift: clamp(62px, 13vh, 132px);
+    overflow: clip;
+  }
+  .scroll-motion .poster-stage {
+    translate: 0 calc(var(--poster-drift) * var(--poster-exit, 0));
+  }
+  .scroll-motion .poster-copy,
+  .scroll-motion .poster-go,
+  .scroll-motion .poster-grip {
+    translate: 0 calc(-1 * var(--poster-drift) * var(--poster-exit, 0));
+  }
+  .scroll-motion .poster-art {
+    scale: calc(1 - .10 * var(--poster-exit, 0));
+    rotate: calc(5deg * var(--poster-exit, 0));
+    transform-origin: 50% 65%;
+  }
+  .scroll-motion .poster-bar { position: relative; z-index: 1; }
+  .scroll-motion .market-intro {
+    --text-rest: calc(1 - var(--market-p, 1));
+    --photo-rest: calc(1 - var(--print-p, 1));
+    --print-rise: 48px;
+  }
+  .scroll-motion .market-text h2 {
+    translate: 0 calc(20px * var(--text-rest));
+  }
+  .scroll-motion .market-text h2 i {
+    translate: calc(-12px * var(--text-rest)) 0;
+  }
+  .scroll-motion .market-print {
+    transform-origin: 50% 85%;
+    transform: translateY(calc(var(--print-rise) * var(--photo-rest)))
+               rotate(calc(1.7deg - 6.7deg * var(--photo-rest)))
+               scale(calc(1 - .055 * var(--photo-rest)));
+  }
+  .scroll-motion .market-photo-window {
+    background: #334536;
+  }
+  .scroll-motion .market-photo-window img {
+    transform: scale(calc(1 + .14 * var(--photo-rest)));
+    transform-origin: 55% 40%;
+  }
+  /* The dark paper pulls away diagonally inside the edges of the photograph. */
+  .scroll-motion .market-photo-window::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: #334536;
+    clip-path: polygon(0 calc(100% - 77% * var(--photo-rest)),
+                       100% calc(100% - 62% * var(--photo-rest)), 100% 100%, 0 100%);
+  }
+  .scroll-motion .market-print:focus-visible { --photo-rest: 0; }
+}
+
+@media (max-width: 670px) and (prefers-reduced-motion: no-preference) {
+  .scroll-motion .poster { --poster-drift: 44px; }
+  .scroll-motion .market-intro { --print-rise: 23px; }
+  .scroll-motion .market-text h2 { translate: 0 calc(12px * var(--text-rest)); }
+}
