@@ -6,7 +6,7 @@
   background:#d4df8f;
   isolation:isolate;
 }
-.poster-stage {position:relative;overflow:hidden;isolation:isolate;height:clamp(530px,42.5vw,715px);container-type:inline-size;touch-action:pan-y pinch-zoom}
+.poster-stage {position:relative;overflow:hidden;isolation:isolate;height:clamp(530px,42.5vw,715px);container-type:inline-size;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
 .poster-canvas {position:absolute;inset:0;overflow:hidden;background:var(--ground);color:var(--letter)}
 .poster-canvas[data-theme="pistachio"] {--ground:#d9e69d;--letter:#203c26;--halo:#f2f2c3}
 .poster-canvas[data-theme="hazelnut"] {--ground:#e9a47e;--letter:#612c1e;--halo:#f3cdb3}
