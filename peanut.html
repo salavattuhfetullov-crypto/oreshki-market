@@ -16,7 +16,9 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts.css?v=4">
   <link rel="stylesheet" href="styles.css?v=4">
-  <link rel="stylesheet" href="products.css?v=4">
+  <link rel="stylesheet" href="products.css?v=6">
+  <link rel="expect" blocking="render" href="#nut-hero-photo">
+  <script src="product-flight.js?v=6"></script>
   <link rel="stylesheet" href="cookies.css?v=4">
   <script src="cookies.js?v=4" defer></script>
   <script src="products.js?v=4" defer></script>
@@ -40,7 +42,7 @@
         <a class="nut-button" href="shop.html?product=peanut#shelf">Показать на витрине</a>
       </div>
       <div class="nut-gallery" data-view="nut">
-        <div class="nut-hero-art"><img src="assets/peanut.webp" alt="Арахис в скорлупе, ядро в красной кожице и светлая половинка" width="640" height="640"><div class="nut-gallery-serving" aria-hidden="true"><img src="assets/peanut-serving.webp" alt="Лапша с кунжутом и кусочками арахиса" width="640" height="640"></div></div>
+        <div class="nut-hero-art"><img id="nut-hero-photo" fetchpriority="high" src="assets/peanut.webp" alt="Арахис в скорлупе, ядро в красной кожице и светлая половинка" width="640" height="640"><div class="nut-gallery-serving" aria-hidden="true"><img src="assets/peanut-serving.webp" alt="Лапша с кунжутом и кусочками арахиса" width="640" height="640"></div></div>
         <div class="nut-photo-controls" hidden role="group" aria-label="Фотографии товара">
           <button type="button" data-view-choice="nut" aria-pressed="true">Орех</button>
           <button type="button" data-view-choice="serving" aria-pressed="false">В блюде</button>

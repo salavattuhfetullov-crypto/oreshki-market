@@ -42,6 +42,10 @@
 .nut-card-art { position:relative; overflow:hidden; width:100%; aspect-ratio:1.28; }
 .nut-card-art img, .nut-hero-art img { width:100%; height:100%; object-fit:cover; display:block; }
 .nut-serving-preview, .nut-gallery-serving { position:absolute; inset:0; opacity:0; pointer-events:none; }
+.nut-serving-preview {
+  inset:auto .65rem .65rem auto; width:27%; max-width:110px; aspect-ratio:1;
+  border:3px solid var(--paper); border-radius:50%; overflow:hidden; box-shadow:0 2px 6px #12281b36;
+}
 .nut-card-base { display:flex; align-items:end; justify-content:space-between; gap:.3rem; padding:1rem clamp(.8rem,1.35vw,1.5rem); border-top:1px solid currentColor; }
 .nut-card-base strong { font-size:clamp(1.45rem,2.1vw,2.65rem); }
 .nut-card-base strong small, .nut-rate small { font:italic .53em/1.2 Georgia,serif; text-transform:none; letter-spacing:-.035em; white-space:nowrap; }
@@ -114,12 +118,39 @@
   .nut-hero h1 { margin:.65rem 0 .08em; font-size:clamp(3.6rem,12.5vw,6.5rem); }
   .nut-shop .nut-flavour { font-size:1.8rem; }
   .nut-taste { margin-top:.9rem; max-width:36ch; }
-  .nut-gallery { min-height:0; aspect-ratio:1.62; border:0; }
+  .nut-gallery { grid-row:1; min-height:0; aspect-ratio:1.32; border:0; }
   .nut-detail-grid { grid-template-columns:1fr; gap:1.7rem; }
   .nut-crosslinks { gap:1.2rem; }
   .nut-recipe { grid-template-columns:1fr; gap:0; }
   .nut-recipe > div { padding:1.7rem; }
 }
+@media (max-width:760px) and (orientation:landscape) {
+  .nut-gallery { height:clamp(160px,54svh,360px); aspect-ratio:auto; }
+}
+
+[data-flight-photo] {
+  position:fixed; top:0; left:0; z-index:20; display:block; object-fit:cover;
+  max-width:none; pointer-events:none; transform-origin:0 0;
+}
+.nut-photo-landing #nut-hero-photo, .nut-card[data-photo-leaving] .nut-serving-preview { visibility:hidden; }
+@keyframes nut-photo-arrives {
+  0%, 25% { opacity:0; }
+  68%, 100% { opacity:1; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root { --nut-flight-duration:550ms; }
+  ::view-transition-group(nut-photo) {
+    z-index:2; animation-duration:var(--nut-flight-duration);
+    animation-timing-function:cubic-bezier(.36,.04,.16,1);
+  }
+  ::view-transition-old(nut-photo), ::view-transition-new(nut-photo) {
+    height:100%; width:100%; object-fit:cover; mix-blend-mode:normal;
+  }
+  ::view-transition-old(nut-photo) { animation:none; }
+  ::view-transition-new(nut-photo) { animation:nut-photo-arrives var(--nut-flight-duration) both; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration:210ms; }
+}
+@media (max-width:760px) { :root { --nut-flight-duration:430ms; } }
 @media(max-width:420px) {
   .nut-card-art { min-height:174px; }
   .nut-card h2 { font-size:clamp(1.8rem,8.3vw,2.4rem); }
