@@ -12,16 +12,19 @@
   <meta property="og:title" content="Орешки — орехи и сухофрукты">
   <meta property="og:description" content="Орехи на развес и сухофрукты. Каталог, рецепты и настоящая витрина лавки «Орешки».">
   <meta property="og:url" content="https://salavattuhfetullov-crypto.github.io/oreshki-market/">
-  <meta property="og:image" content="https://salavattuhfetullov-crypto.github.io/oreshki-market/assets/social.jpg">
+  <meta property="og:image" content="https://salavattuhfetullov-crypto.github.io/oreshki-market/assets/share-poster-v4.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Лавка «Орешки». Раскрытые фисташки и зелёное ядро на фоне крупной надписи «Фисташки».">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="fonts.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="stylesheet" href="hero.css?v=3">
-  <link rel="stylesheet" href="home.css?v=3">
-  <link rel="stylesheet" href="cookies.css?v=3">
-  <script src="cookies.js?v=3" defer></script>
-  <script src="hero.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="fonts.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="hero.css?v=4">
+  <link rel="stylesheet" href="home.css?v=4">
+  <link rel="stylesheet" href="cookies.css?v=4">
+  <script src="cookies.js?v=4" defer></script>
+  <script src="hero.js?v=4" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head><body>
   <a class="skip" href="#main">К содержанию</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,54 +37,41 @@
     <a class="phone" href="tel:+79870066618"><svg aria-hidden="true"><use href="#phone"/></svg><span>+7 987 006-66-18</span></a>
   </div></header>
 <main id="main">
-<section class="crack-hero" aria-labelledby="hero-title" data-crack-hero>
-  <div class="crack-layout">
-    <div class="crack-copy">
-      <p class="crack-kicker"><span aria-hidden="true"></span>Ореховая лавка</p>
-      <h1 id="hero-title">ВСЯ СУТЬ<br><em>В ЯДРЕ.</em></h1>
-      <p class="crack-intro">Фисташки, фундук и арахис на развес.<br>Проведите по фисташке в сторону, чтобы раскрыть скорлупу.</p>
-      <a class="crack-catalog" href="catalog.html">Открыть каталог</a>
-    </div>
-    <div class="crack-stage">
-      <picture class="crack-open" aria-hidden="true"><source media="(max-width:650px)" srcset="assets/hero-small.webp"><img src="assets/hero.webp" width="1536" height="1024" alt="" draggable="false"></picture>
-      <div class="crack-closed" aria-hidden="true">
-        <div class="crack-orbit"></div>
-        <img class="crack-satellite crack-far" src="assets/flying-pistachio.webp" alt="" draggable="false">
-        <img class="crack-satellite crack-near" src="assets/flying-pistachio.webp" alt="" draggable="false">
-        <div class="crack-object">
-          <img class="crack-half crack-left" src="assets/shell.webp" alt="" fetchpriority="high" draggable="false">
-          <img class="crack-half crack-right" src="assets/shell.webp" alt="" draggable="false">
-        </div>
+<section class="poster" id="selection" data-crack-hero aria-label="Выберите орех">
+  <div class="poster-stage" id="choice-panel" data-product="pistachio" role="tabpanel" aria-labelledby="choose-pistachio">
+    <div class="poster-canvas" data-theme="pistachio">
+      <div class="poster-lead"><span>Ореховая лавка</span><i>на развес</i></div>
+      <div class="poster-type"><h1 id="hero-title">ФИСТАШКИ</h1></div>
+      <div class="poster-orbit" aria-hidden="true"></div>
+      <div class="poster-art" aria-hidden="true">
+        <img class="poster-cluster" src="assets/stage-pistachio.webp" alt="" fetchpriority="high" draggable="false">
+        <div class="poster-shell"><img class="poster-kernel" src="assets/stage-kernel.webp" alt="" draggable="false"><img class="poster-half half-a" src="assets/shell.webp" alt="" draggable="false"><img class="poster-half half-b" src="assets/shell.webp" alt="" draggable="false"></div>
       </div>
-      <button class="crack-control" type="button" aria-label="Раскрыть фисташку" hidden>
-        <span class="crack-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="m13.5 2-5 10h4l-2 10 6-13h-4z" stroke-linejoin="round"/></svg><span data-crack-label>Раскрыть фисташку</span></span>
-      </button>
+      <img class="poster-satellite" src="assets/flying-pistachio.webp" alt="" draggable="false">
+      <div class="poster-copy"><h2 class="poster-serif" id="choice-kind">В скорлупе.</h2><p id="choice-desc">Солёные створки, зелёное ядро и мягкая сладость. Два вида на нашей витрине.</p></div>
+      <a id="to-product" class="poster-go" href="pistachio.html">О фисташках</a>
     </div>
+    <button class="crack-control" type="button" aria-label="Раскрыть фисташку" hidden><span class="poster-grip"><span class="grip-mark" aria-hidden="true">＋</span><span data-crack-label>Раскрыть фисташку</span></span></button>
   </div>
-</section>
-<section id="selection" class="selection" aria-labelledby="choice-heading">
-  <div class="shell">
-    <div class="choice-head" id="catalog">
-      <h2 id="choice-heading">ВЫБЕРИТЕ ОРЕХ</h2>
-      <div class="choice-tabs" role="tablist" aria-label="Вид орехов">
-        <button type="button" id="choose-pistachio" role="tab" data-choice="pistachio" aria-selected="true" aria-controls="choice-panel">Фисташки</button>
-        <button type="button" id="choose-hazelnut" role="tab" data-choice="hazelnut" aria-selected="false" aria-controls="choice-panel" tabindex="-1">Фундук</button>
-        <button type="button" id="choose-peanut" role="tab" data-choice="peanut" aria-selected="false" aria-controls="choice-panel" tabindex="-1">Арахис</button>
-      </div>
+  <div class="poster-bar"><div class="shell poster-bar-inner">
+    <a class="poster-all" href="catalog.html">Весь каталог</a>
+    <div class="poster-tabs" role="tablist" aria-label="Выбор ореха">
+      <button id="choose-pistachio" type="button" role="tab" data-choice="pistachio" aria-selected="true" aria-controls="choice-panel">Фисташки</button>
+      <button id="choose-hazelnut" type="button" role="tab" data-choice="hazelnut" aria-selected="false" aria-controls="choice-panel" tabindex="-1">Фундук</button>
+      <button id="choose-peanut" type="button" role="tab" data-choice="peanut" aria-selected="false" aria-controls="choice-panel" tabindex="-1">Арахис</button>
     </div>
-    <div class="choice-panel" id="choice-panel" role="tabpanel" aria-labelledby="choose-pistachio" data-product="pistachio">
-      <img id="choice-photo" src="assets/pistachio.webp" width="722" height="724" alt="Фисташки в светлой скорлупе с зелёными ядрами" loading="lazy">
-      <div class="choice-copy">
-        <p id="choice-kind" class="choice-kind">В скорлупе</p>
-        <h3 id="choice-name">Фисташки</h3>
-        <p id="choice-desc">Под тонкой солёной скорлупой — зелёное ядро с лёгкой сладостью. На нашей витрине рядом лежат фисташки из Ирана и США.</p>
-        <div class="choice-foot"><a href="pistachio.html" id="to-product" class="cta">О фисташках</a><a href="catalog.html" class="choice-all">Весь каталог</a></div>
-      </div>
-    </div>
-  </div>
+    <div class="poster-count" aria-hidden="true"><b id="slide-count">01</b><span></span>03</div>
+  </div></div>
 </section>
+<section class="market-intro shell" id="catalog" aria-labelledby="market-title">
+  <div class="market-text"><p class="kicker dark"><span class="rule"></span> С прилавка</p><h2 id="market-title">Вся суть<br><i>в ядре.</i></h2>
+    <p>Посмотрите на орехи в нашей лавке. На фотографии можно выбрать отделение и рассмотреть, что лежит за каждым ценником.</p>
+    <a class="cta" href="shop.html#shelf">Рассмотреть витрину</a></div>
+  <a class="market-print" href="shop.html#shelf" aria-label="Открыть фотографию прилавка с ценниками"><img src="assets/bins.webp" width="1280" height="720" alt="Ряды орехов и ценники в лавке «Орешки»" loading="lazy"></a>
+</section>
+
 <section class="recipes-preview" aria-labelledby="recipes-title"><div class="shell">
-  <div class="home-section-head"><div><p class="kicker"><span class="rule"></span> На кухне</p><h2 id="recipes-title">ДОБАВЬТЕ ХРУСТ</h2></div><a href="kitchen.html">Все рецепты</a></div>
+  <div class="home-section-head"><div><p class="kicker"><span class="rule"></span> На кухне</p><h2 id="recipes-title">Добавьте хруст.</h2></div><a href="kitchen.html">Все рецепты</a></div>
   <div class="dish-cards">
     <a href="kitchen.html#pistachio"><img src="assets/pistachio-serving.webp" width="722" height="724" alt="Йогурт с мёдом и крошкой зелёных фисташек" loading="lazy"><div><small>К завтраку</small><h3>Йогурт с фисташками</h3></div></a>
     <a href="kitchen.html#hazelnut"><img src="assets/hazelnut-serving.webp" width="722" height="724" alt="Ломаный тёмный шоколад с обжаренным фундуком" loading="lazy"><div><small>К кофе</small><h3>Шоколад с фундуком</h3></div></a>

@@ -22,6 +22,9 @@ svg {width:1.15em;height:1.15em;flex:none}
 .skip {position:absolute;z-index:10;padding:12px;background:#fff;left:10px;top:-100px}
 .skip:focus {top:8px}
 .header {background:var(--cream);border-bottom:1px solid #d5dacb}
+.header .brand {letter-spacing:-.055em;font-size:clamp(1.7rem,2.4vw,2.65rem)}
+.header .phone {background:var(--ink);color:var(--cream)}
+.header .phone:hover {background:#3f5732}
 .navrow {display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:80px}
 .brand {display:inline-flex;align-items:center;gap:7px;font:700 2rem/1 var(--display);letter-spacing:-.06em}
 .brand svg {width:40px;height:40px}

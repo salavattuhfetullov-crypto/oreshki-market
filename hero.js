@@ -1,91 +1,91 @@
 (() => {
-  const scene = document.querySelector('[data-crack-hero]');
+  const scene = document.querySelector('.poster');
   if (!scene) return;
-
+  const stage = scene.querySelector('.poster-stage');
   const control = scene.querySelector('.crack-control');
   const label = control.querySelector('[data-crack-label]');
-  const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
   let progress = 0;
-  let isOpen = false;
+  let open = false;
   let frame = 0;
-  let gesture;
-  let suppressClickUntil = 0;
+  let pointer = null;
+  let ignoreClickUntil = 0;
 
-  function paint(value) {
+  function draw(value) {
     progress = Math.min(1, Math.max(0, value));
-    scene.style.setProperty('--crack', progress);
+    scene.style.setProperty('--split', progress);
   }
-
-  function settle(open) {
+  function settle(next, instant = false) {
     cancelAnimationFrame(frame);
-    isOpen = open;
-    const end = open ? 1 : 0;
-    const start = progress;
-    const text = open ? 'Закрыть фисташку' : 'Раскрыть фисташку';
-    label.textContent = text;
-    control.setAttribute('aria-label', text);
-    if (prefersStill.matches || end === start) {
-      paint(end);
-      return;
+    open = next;
+    const pistachio = stage.dataset.product === 'pistachio';
+    const name = pistachio
+      ? (open ? 'Закрыть фисташку' : 'Раскрыть фисташку')
+      : (open ? 'Общий вид' : 'Рассмотреть ближе');
+    label.textContent = name;
+    control.querySelector('.grip-mark').textContent = open ? '−' : '＋';
+    control.setAttribute('aria-label', name);
+    control.setAttribute('aria-pressed', String(open));
+    const target = Number(open);
+    if (instant || still.matches || progress === target) {draw(target); return;}
+    const start = performance.now();
+    const from = progress;
+    const duration = 620 * Math.abs(target - from);
+    function tick(time) {
+      const t = Math.min(1, (time - start) / duration);
+      draw(from + (target - from) * t * t * (3 - 2 * t));
+      if (t < 1) frame = requestAnimationFrame(tick);
     }
-    const began = performance.now();
-    const duration = Math.max(160, Math.abs(end-start)*660);
-    function draw(time) {
-      const position = Math.min(1, (time-began)/duration);
-      const eased = position*position*(3-2*position);
-      paint(start+(end-start)*eased);
-      if (position < 1) frame = requestAnimationFrame(draw);
-    }
-    frame = requestAnimationFrame(draw);
+    frame = requestAnimationFrame(tick);
   }
-
   control.addEventListener('click', event => {
-    if (event.detail && performance.now() < suppressClickUntil) return;
-    settle(!isOpen);
+    if (!event.detail || performance.now() > ignoreClickUntil) settle(!open);
   });
   control.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    settle(event.key === 'ArrowRight');
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      settle(event.key === 'ArrowRight');
+    }
   });
   control.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    gesture = {id:event.pointerId,x:event.clientX,y:event.clientY,from:progress,drag:false};
+    if (event.isPrimary && event.button === 0)
+      pointer = {id:event.pointerId, x:event.clientX, y:event.clientY, from:progress, dragging:false};
   });
   control.addEventListener('pointermove', event => {
-    if (!gesture || gesture.id !== event.pointerId) return;
-    const dx = event.clientX - gesture.x;
-    const dy = event.clientY - gesture.y;
-    if (!gesture.drag) {
-      if (Math.max(Math.abs(dx),Math.abs(dy)) < 7) return;
-      if (Math.abs(dy) > Math.abs(dx)) {
-        gesture = undefined;
-        return;
-      }
-      gesture.drag = true;
-      gesture.from = progress;
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const dx = event.clientX - pointer.x;
+    const dy = event.clientY - pointer.y;
+    if (!pointer.dragging) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) {pointer = null; return;}
+      pointer.dragging = true;
       control.setPointerCapture(event.pointerId);
       cancelAnimationFrame(frame);
     }
-    const distance = Math.abs(dx)/Math.min(control.clientWidth*.38,180);
-    if (!prefersStill.matches) paint(gesture.from + (isOpen ? -distance : distance));
+    if (!still.matches) draw(pointer.from + (open ? -1 : 1) * Math.abs(dx) / Math.min(150,control.clientWidth * .4));
   });
   function finish(event) {
-    if (!gesture || gesture.id !== event.pointerId) return;
-    if (gesture.drag) {
-      suppressClickUntil = performance.now() + 400;
-      const moved = Math.abs(event.clientX - gesture.x);
-      const commit = event.type === 'pointerup' && moved > Math.min(control.clientWidth*.11,50);
-      settle(commit ? !isOpen : isOpen);
+    if (!pointer || event.pointerId !== pointer.id) return;
+    if (pointer.dragging) {
+      ignoreClickUntil = performance.now() + 400;
+      const commit = event.type === 'pointerup' && Math.abs(event.clientX - pointer.x) > Math.min(45,control.clientWidth * .14);
+      settle(commit ? !open : open);
     }
-    gesture = undefined;
+    pointer = null;
   }
-  control.addEventListener('pointerup',finish);
-  control.addEventListener('pointercancel',finish);
-  control.addEventListener('lostpointercapture',finish);
-  control.addEventListener('pointerleave', () => {
-    if (gesture && !gesture.drag) gesture = undefined;
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) control.addEventListener(type, finish);
+  control.addEventListener('pointerleave', () => {if (!pointer?.dragging) pointer = null;});
+  stage.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || pointer || still.matches) return;
+    const bounds = stage.getBoundingClientRect();
+    scene.style.setProperty('--tilt-x', ((event.clientX - bounds.left) / bounds.width - .5) * 21 + 'px');
+    scene.style.setProperty('--tilt-y', ((event.clientY - bounds.top) / bounds.height - .5) * 15 + 'px');
   });
-  paint(0);
+  stage.addEventListener('pointerleave', () => {
+    scene.style.setProperty('--tilt-x','0px');
+    scene.style.setProperty('--tilt-y','0px');
+  });
+  scene.addEventListener('poster:change', () => {pointer = null; settle(false,true);});
   control.hidden = false;
+  settle(false,true);
 })();

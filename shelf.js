@@ -8,6 +8,15 @@
   const title = shelf.querySelector('.shelf-category-title');
   const announcement = shelf.querySelector('.shelf-selection');
   const points = new Map();
+  const lens = shelf.querySelector('.shelf-lens');
+  const zoom = shelf.querySelector('.shelf-zoom');
+  if (zoom && lens) {
+    zoom.hidden = false;
+    zoom.addEventListener('click', () => {
+      lens.hidden = !lens.hidden;
+      zoom.setAttribute('aria-pressed', String(!lens.hidden));
+    });
+  }
   const preferences = window.oreshkiCookies;
   let activeCategory;
 
@@ -33,6 +42,11 @@
     }
     const marker = points.get(selected).textContent;
     const name = selected.querySelector('strong').textContent;
+    if (lens) {
+      lens.style.setProperty('--spot-x', selected.dataset.x + '%');
+      lens.style.setProperty('--spot-y', selected.dataset.y + '%');
+      lens.classList.toggle('on-right', Number(selected.dataset.x) < 50);
+    }
     announcement.textContent = 'На фото отмечено отделение ' + marker + ' — ' + name.toLowerCase() + '.';
   }
 
