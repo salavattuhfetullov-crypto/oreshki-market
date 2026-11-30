@@ -21,13 +21,14 @@ svg {width:1.15em;height:1.15em;flex:none}
 .shell {width:min(89%,1440px);margin-inline:auto}
 .skip {position:absolute;z-index:10;padding:12px;background:#fff;left:10px;top:-100px}
 .skip:focus {top:8px}
-.header {background:var(--cream)}
+.header {background:var(--cream);border-bottom:1px solid #d5dacb}
 .navrow {display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:80px}
 .brand {display:inline-flex;align-items:center;gap:7px;font:700 2rem/1 var(--display);letter-spacing:-.06em}
 .brand svg {width:40px;height:40px}
 .navlinks {display:flex;gap:clamp(20px,3vw,52px);font-size:.94rem;font-weight:700}
 .navlinks a,.footer-actions a,.footer-actions button {text-underline-offset:5px}
 .navlinks a:hover,.footer-actions a:hover,.footer-actions button:hover {text-decoration:underline}
+.navlinks a[aria-current] {text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
 .phone,.cta {display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:50px;font-weight:800}
 .phone {border:1.4px solid var(--ink);padding:9px 18px;font-size:.96rem;white-space:nowrap}
 .phone:hover {background:var(--ink);color:var(--cream)}
@@ -51,18 +52,26 @@ svg {width:1.15em;height:1.15em;flex:none}
 .choice-copy h3 {font:700 clamp(3rem,5.2vw,6rem)/1.08 var(--display);text-transform:uppercase;letter-spacing:-.04em;margin:10px 0 18px}
 .choice-copy p:not(.choice-kind) {font-size:clamp(1rem,1.2vw,1.15rem);max-width:38ch}
 .choice-copy .cta {margin-top:25px}
-.footer-inner {display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:24px}
-.footer-actions {display:flex;align-items:center;flex-wrap:wrap;gap:20px}
-.footer-actions button,.footer-actions a {font-size:.9rem;font-weight:700}
-.footer-actions button {padding:5px 0;border:0;background:transparent}
+.global-footer {padding:28px 0 16px;background:#082b1c;color:var(--cream)}
+.global-footer .brand {color:var(--lime)}
+.footer-first,.footer-last {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.footer-first {padding-bottom:18px;border-bottom:1px solid #54725a}
+.footer-first nav {display:flex;flex-wrap:wrap;gap:clamp(10px,2.1vw,30px);font-size:.95rem;font-weight:700}
+.footer-last {padding-top:12px;justify-content:flex-end;column-gap:24px;row-gap:6px;flex-wrap:wrap}
+.footer-last a:first-child {margin-right:auto}
+.footer-last a,.footer-last button {font:600 .85rem/1.5 var(--body);color:#e4e9da}
+.footer-last button {background:none;border:0;padding:5px 0}
+.global-footer a:hover,.global-footer button:hover {text-decoration:underline;text-underline-offset:4px}
 @media(max-width:800px) {
   .choice-head {align-items:start;flex-direction:column}
   .navlinks {gap:18px}
 }
 @media(max-width:670px) {
   .shell {width:90%}
-  .navrow {min-height:65px;gap:8px}
-  .navlinks {display:none}
+  .navrow {display:grid;grid-template-columns:1fr auto;min-height:0;gap:5px;padding-top:10px}
+  .navlinks {grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:.86rem}
+  .navlinks a {padding:9px 0 10px}
+  .navrow .phone {grid-column:2;grid-row:1}
   .brand {font-size:1.65rem}.brand svg {width:32px;height:32px}
   .phone {font-size:.82rem;padding:7px 11px;gap:6px}
   .choice-panel {grid-template-columns:1fr}
@@ -73,8 +82,9 @@ svg {width:1.15em;height:1.15em;flex:none}
   .choice-head {margin-bottom:15px}
   .choice-tabs {max-width:100%}
   .choice-tabs button {padding:9px clamp(9px,3vw,17px);font-size:.9rem}
-  .footer-inner {align-items:start}
-  .footer-actions {flex-direction:column;align-items:end;gap:7px}
+  .footer-first {align-items:start}
+  .footer-first nav {display:grid;grid-template-columns:repeat(2,auto);gap:8px 14px;font-size:.85rem}
+  .footer-last {justify-content:space-between;column-gap:12px}
 }
 @media(prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}

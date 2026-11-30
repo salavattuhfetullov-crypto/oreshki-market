@@ -1,19 +1,27 @@
 (() => {
+  const previousShopAnchors = ['#shelf', '#store', '#contacts'];
+  if (previousShopAnchors.includes(location.hash)) {
+    location.replace('shop.html' + location.hash);
+    return;
+  }
   const products = {
     pistachio: {
       name: 'Фисташки',
+      linkText: 'О фисташках',
       kind: 'В скорлупе',
       description: 'Под тонкой солёной скорлупой — зелёное ядро с лёгкой сладостью. На нашей витрине рядом лежат фисташки из Ирана и США.',
       imageDescription: 'Фисташки в светлой скорлупе с зелёными ядрами'
     },
     hazelnut: {
       name: 'Фундук',
+      linkText: 'О фундуке',
       kind: 'Обжаренный',
       description: 'У обжаренного фундука тёплый аромат и сладковатая сердцевина. В лавке его продают очищенным, так что можно сразу брать горсть.',
       imageDescription: 'Целые ядра фундука и половинки со светлой сердцевиной'
     },
     peanut: {
       name: 'Арахис',
+      linkText: 'Об арахисе',
       kind: 'Очищенный',
       description: 'С красной кожицей или без, жареный, сырой или солёный. На полке легко сравнить все четыре вида и выбрать свой.',
       imageDescription: 'Арахис в скорлупе и очищенные ядра в красной кожице'
@@ -41,16 +49,14 @@
     document.getElementById('choice-name').textContent = product.name;
     document.getElementById('choice-kind').textContent = product.kind;
     document.getElementById('choice-desc').textContent = product.description;
-  }
-
-  function syncShelf() {
-    document.dispatchEvent(new CustomEvent('shelf:select', {detail: {product: selected}}));
+    const link = document.getElementById('to-product');
+    link.href = id + '.html';
+    link.textContent = product.linkText;
   }
 
   for (const [index, tab] of tabs.entries()) {
     tab.addEventListener('click', () => {
       showProduct(tab.dataset.choice);
-      syncShelf();
       preferences.saveProduct(selected);
     });
     tab.addEventListener('keydown', event => {
@@ -62,14 +68,9 @@
       next.click();
     });
   }
-  document.addEventListener('shelf:change', event => {
-    showProduct(event.detail.product);
-    preferences.saveProduct(selected);
-  });
   window.addEventListener('oreshki:consentchange', event => {
     if (event.detail.allowsPreferences) preferences.saveProduct(selected);
   });
 
   showProduct(preferences.getProduct() || selected);
-  syncShelf();
 })();

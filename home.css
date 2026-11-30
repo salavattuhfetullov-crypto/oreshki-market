@@ -1,0 +1,38 @@
+.home-section-head {display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.home-section-head h2 {font:700 clamp(2.6rem,5.1vw,5.2rem)/1.08 var(--display);letter-spacing:-.045em;margin-top:8px}
+.home-section-head>a,.story-link,.choice-all {font-weight:750;text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:1px}
+.home-section-head>a:hover,.story-link:hover,.choice-all:hover {text-decoration-thickness:2px}
+.choice-foot {display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:23px}
+.choice-foot .cta {margin:0}
+.choice-all {font-size:.92rem}
+.recipes-preview {background:var(--green);color:var(--cream);padding-block:clamp(36px,4.8vw,78px)}
+.recipes-preview .kicker,.recipes-preview .home-section-head>a {color:var(--lime)}
+.dish-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,30px)}
+.dish-cards a {display:block}
+.dish-cards img {width:100%;height:auto;aspect-ratio:1.28;object-fit:cover;border-radius:8px;display:block}
+.dish-cards small {display:block;font-size:.81rem;margin:14px 0 4px;color:#c9d5bd}
+.dish-cards h3,.home-stories h2 {font:700 clamp(1.7rem,2.4vw,2.7rem)/1.12 var(--display);letter-spacing:-.025em}
+.dish-cards a:hover h3,.home-stories h2 a:hover {text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.home-stories {display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,54px);padding-block:clamp(42px,5.6vw,82px)}
+.story-image {display:block;margin-bottom:20px}
+.story-image img {display:block;width:100%;height:auto;aspect-ratio:2.22;object-fit:cover;border-radius:8px}
+.home-stories h2 {margin-top:8px}
+.home-stories p:not(.kicker) {margin:12px 0;max-width:52ch}
+.story-link {display:inline-flex;padding-block:5px}
+.fruit-gallery {background:#ece6d4;padding-block:clamp(28px,4vw,55px)}
+.fruit-gallery .home-section-head h2 {margin-top:0;font-size:clamp(2rem,4vw,3.8rem)}
+.fruit-gallery .home-section-head a {font-size:.92rem}
+.fruit-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.8vw,28px)}
+.fruit-grid img {display:block;width:100%;height:auto;aspect-ratio:1.75;object-fit:cover;border-radius:8px}
+.fruit-grid figcaption {margin-top:8px;font:700 clamp(1.05rem,2vw,2rem)/1.2 var(--display)}
+@media(max-width:670px) {.fruit-grid img {aspect-ratio:1}}
+@media(max-width:670px) {
+  .home-section-head {align-items:start;flex-wrap:wrap}
+  .home-section-head>a {align-self:end;font-size:.88rem}
+  .dish-cards {grid-template-columns:1fr;gap:12px}
+  .dish-cards a {display:grid;grid-template-columns:36% 1fr;align-items:center;gap:16px}
+  .dish-cards small {margin-top:0}
+  .dish-cards h3 {font-size:clamp(1.44rem,6vw,2.1rem)}
+  .home-stories {grid-template-columns:1fr;gap:30px}
+  .choice-foot {margin-top:18px}
+}

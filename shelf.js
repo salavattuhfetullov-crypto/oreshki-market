@@ -8,6 +8,7 @@
   const title = shelf.querySelector('.shelf-category-title');
   const announcement = shelf.querySelector('.shelf-selection');
   const points = new Map();
+  const preferences = window.oreshkiCookies;
   let activeCategory;
 
   for (const option of options) {
@@ -58,11 +59,22 @@
       const product = button.dataset.shelfCategory;
       if (product === activeCategory) return;
       selectCategory(product);
+      preferences?.saveProduct(product);
+      const url = new URL(location.href);
+      url.searchParams.set('product', product);
+      history.replaceState(null, '', url.href);
       document.dispatchEvent(new CustomEvent('shelf:change', {detail: {product}}));
     });
   }
+  const requested = new URLSearchParams(location.search).get('product');
+  const isCategory = value => categories.some(button => button.dataset.shelfCategory === value);
+  const startingCategory = [requested, preferences?.getProduct()].find(isCategory) || 'pistachio';
+  selectCategory(startingCategory);
+  if (isCategory(requested)) preferences?.saveProduct(startingCategory);
   shelf.querySelector('.shelf-categories').hidden = false;
-  selectCategory('pistachio');
+  window.addEventListener('oreshki:consentchange', event => {
+    if (event.detail.allowsPreferences) preferences?.saveProduct(activeCategory);
+  });
   // Both document and window dispatch are supported, including bubbling DOM events.
   document.addEventListener('shelf:select', event => selectCategory(event.detail?.product));
   window.addEventListener('shelf:select', event => {

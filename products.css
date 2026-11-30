@@ -1,0 +1,149 @@
+.nut-shop {
+  color: #102c20;
+  background: #f6f3e8;
+  padding-bottom: clamp(2.5rem, 6vw, 6.5rem);
+}
+.tone-pistachio { --nut-surface: #dce5ca; --nut-ink: #254331; }
+.tone-hazelnut { --nut-surface: #f4ceb0; --nut-ink: #512e1f; }
+.tone-peanut { --nut-surface: #e7d8ed; --nut-ink: #4a304c; }
+.nut-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  padding: 1.3rem 0;
+  color: #43584a;
+  font-size: .88rem;
+}
+.nut-shop a:focus-visible { outline: 3px solid #ae4c15; outline-offset: 3px; }
+.nut-crumbs a:hover, .nut-related a:hover, .nut-crosslinks a:hover strong { text-decoration: underline; text-underline-offset: .17em; }
+.nut-catalog-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.6rem, 3.5vw, 3.25rem) 0 clamp(2rem, 4vw, 4rem);
+}
+.nut-shop h1, .nut-shop h2, .nut-crosslinks strong {
+  margin: 0;
+  font-family: var(--display, 'Oswald', 'Arial Narrow', sans-serif);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.nut-catalog-head h1 { font-size: clamp(3.9rem, 7.5vw, 8rem); }
+.nut-catalog-head h1 em { font-style: normal; color: #4b653a; }
+.nut-catalog-head > p, .nut-hero-copy > .nut-taste { margin: 0; max-width: 32ch; font-size: clamp(1.05rem, 1.4vw, 1.35rem); line-height: 1.5; }
+.nut-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 2rem); }
+.nut-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: .85rem;
+  overflow: hidden;
+  color: var(--nut-ink);
+  background: var(--nut-surface);
+  text-decoration: none;
+}
+.nut-card-art { overflow: hidden; aspect-ratio: 1.48; }
+.nut-card-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .32s ease; }
+.nut-card-copy { display: flex; flex: 1; align-items: start; flex-direction: column; padding: clamp(1rem, 1.6vw, 1.65rem); }
+.nut-card-copy span, .nut-meta { margin: 0; font-size: .86rem; font-weight: 700; }
+.nut-card h2 { font-size: clamp(2rem, 3.2vw, 3.5rem); margin: .35rem 0 .65rem; }
+.nut-card-copy p { margin: 0 0 1.3rem; line-height: 1.5; max-width: 35ch; }
+.nut-card-copy small { margin-top: auto; font-size: .86rem; font-weight: 700; border-bottom: 1px solid currentColor; }
+.nut-card:hover h2 { text-decoration: underline; text-decoration-thickness: .055em; text-underline-offset: .08em; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .nut-card:hover img { transform: scale(1.035); } }
+.nut-crosslinks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 2.2rem 0 0;
+  margin-top: 3rem;
+  border-top: 1px solid #bcc6b0;
+}
+.nut-crosslinks a { display: grid; gap: .4rem; width: fit-content; }
+.nut-crosslinks a > span { font-size: .9rem; color: #48604a; }
+.nut-crosslinks strong { font-size: clamp(1.4rem, 2.6vw, 2.6rem); }
+.nut-hero {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  overflow: hidden;
+  background: var(--nut-surface);
+  color: var(--nut-ink);
+  border-radius: 1rem;
+}
+.nut-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 4.5rem);
+}
+.nut-hero h1 { margin: .75rem 0 1rem; font-size: clamp(3rem, 6.8vw, 7.6rem); }
+.nut-hero-art { min-height: 0; aspect-ratio: 1.2; }
+.nut-hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nut-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: clamp(1.2rem, 2.4vw, 2.5rem);
+  padding: .65rem 1.25rem;
+  border-radius: 3rem;
+  background: #102c20;
+  color: #f6f3e8;
+  font-size: .94rem;
+  font-weight: 700;
+}
+.nut-button:hover { background: #244835; }
+.nut-detail-grid, .nut-recipe { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 7rem); align-items: start; }
+.nut-detail-grid { padding: clamp(3rem, 6vw, 6.4rem) 0; }
+.nut-detail-grid h2, .nut-recipe h2 { font-size: clamp(2.2rem, 3.8vw, 4.15rem); }
+.nut-detail-grid p, .nut-recipe p:not(.nut-meta) { max-width: 49ch; line-height: 1.65; margin: 1rem 0 0; }
+.nut-prices { min-width: 0; }
+.nut-prices table { width: 100%; border-collapse: collapse; text-align: left; }
+.nut-prices caption { text-align: left; font-weight: 700; margin-bottom: .8rem; }
+.nut-prices th, .nut-prices td { text-align: left; padding: .7rem .45rem .7rem 0; border-bottom: 1px solid #bac5ae; }
+.nut-prices thead th { color: #4b5c4c; font-size: .83rem; }
+.nut-prices tbody td:nth-child(2) { font-size: .92rem; color: #425247; }
+.nut-prices td:last-child, .nut-prices th:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
+.nut-text-link { display: inline-block; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; margin-top: 1rem; }
+.nut-recipe {
+  grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);
+  align-items: center;
+  gap: clamp(1.8rem, 4vw, 5rem);
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #102c20;
+  color: #f6f3e8;
+}
+.nut-recipe img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.nut-recipe > div { padding: 2rem clamp(1.5rem, 3vw, 4rem) 2rem 0; }
+.nut-recipe .nut-meta { color: #e8fb42; margin-bottom: .55rem; }
+.nut-related { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; padding-top: 2rem; }
+.nut-related > span { margin-right: .4rem; font-size: .94rem; font-weight: 700; }
+.nut-related a { padding: .6rem .9rem; border: 1px solid #aebaa5; border-radius: 2rem; font-size: .92rem; }
+@media(max-width: 760px) {
+  .nut-catalog-head { display: grid; gap: 1rem; }
+  .nut-cards { grid-template-columns: 1fr; }
+  .nut-card { display: grid; grid-template-columns: 40% 1fr; }
+  .nut-card-art { height: 100%; aspect-ratio: auto; }
+  .nut-card-art img { min-height: 100%; }
+  .nut-card-copy { padding: 1rem; }
+  .nut-card-copy p { font-size: .94rem; margin-bottom: .85rem; }
+  .nut-crosslinks { gap: 1.2rem; }
+  .nut-hero { grid-template-columns: 1fr; }
+  .nut-hero-art { grid-row: 1; aspect-ratio: 1.9; }
+  .nut-detail-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  .nut-recipe { grid-template-columns: 1fr; gap: 0; }
+  .nut-recipe > div { padding: 1.5rem; }
+}
+@media(max-width: 420px) {
+  .nut-cards { gap: 1rem; }
+  .nut-card { display: flex; }
+  .nut-card-art { height: auto; aspect-ratio: 1.65; }
+  .nut-crosslinks { grid-template-columns: 1fr; }
+  .nut-prices th, .nut-prices td { font-size: .87rem; }
+  .nut-prices tbody td:nth-child(2) { font-size: .85rem; }
+  .nut-related > span { width: 100%; }
+}

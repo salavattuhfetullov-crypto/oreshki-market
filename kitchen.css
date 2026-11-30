@@ -1,0 +1,44 @@
+.cookbook {color:var(--ink);background:#f6f3e8}
+.cook-intro {padding:20px 0 clamp(30px,3vw,48px);background:#0b3224;color:var(--cream)}
+.cook-crumb {display:flex;align-items:center;gap:10px;font-size:.86rem;color:#d6dfcd}
+.cook-crumb a:hover,.cook-crumb a:focus-visible {text-decoration:underline}
+.cook-title {display:flex;justify-content:space-between;align-items:end;gap:32px;margin:clamp(22px,2.4vw,36px) 0}
+.cook-title h1 {margin:0;color:var(--cream);font:700 clamp(3.9rem,8vw,8.4rem)/1.02 var(--display);letter-spacing:-.055em}
+.cook-title em {color:var(--lime);font-style:normal}
+.cook-title p {max-width:36ch;line-height:1.55;font-size:clamp(1rem,1.3vw,1.15rem)}
+.cook-nav {display:flex;gap:9px;flex-wrap:wrap}
+.cook-nav a {display:inline-flex;align-items:center;min-height:44px;padding:8px 17px;border-radius:30px;border:1px solid #87a58c;font:700 .94rem/1.35 var(--body)}
+.cook-nav a:hover,.cook-nav a:focus-visible {color:var(--ink);background:var(--lime);border-color:var(--lime)}
+.cook-recipe {padding-block:clamp(40px,5.1vw,77px);scroll-margin-top:12px}
+.cook-pistachio {background:#f6f3e8}
+.cook-hazelnut {background:#f2dec9}
+.cook-peanut {background:#ebe7ef}
+.cook-spread {display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:start;gap:clamp(26px,5.6vw,88px)}
+.cook-hazelnut .cook-copy {grid-column:1;grid-row:1}
+.cook-hazelnut .cook-photo {grid-column:2;grid-row:1}
+.cook-photo {margin:0;align-self:start;overflow:hidden;border-radius:11px;background:#d3d0be}
+.cook-photo img {display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.cook-copy {max-width:68ch}
+.cook-meta {font-size:.87rem;font-weight:750;color:#445449;line-height:1.45}
+.cook-meta span {margin:0 .24em}
+.cook-copy h2 {margin:9px 0 19px;font:700 clamp(2.35rem,4vw,4.2rem)/1.07 var(--display);letter-spacing:-.043em}
+.cook-ingredients h3 {margin:0 0 7px;font:700 1rem/1.45 var(--body)}
+.cook-ingredients dl {margin:0;border-top:1px solid #9fa99b}
+.cook-ingredients dl>div {display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #b5bcae;font-size:1rem}
+.cook-ingredients dd {margin:0;text-align:right;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cook-steps {padding-inline-start:1.5em;margin:19px 0 14px;line-height:1.55;font-size:1rem}
+.cook-steps li {padding-inline-start:.25em;margin-bottom:.48em}
+.cook-steps li::marker {font-weight:800}
+.cook-product {display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.cook-product:hover {text-decoration-thickness:2px}
+@media(max-width:750px) {
+  .cook-title {display:block}
+  .cook-title p {margin-top:13px}
+  .cook-nav {gap:6px}
+  .cook-nav a {padding:7px 12px}
+  .cook-spread {display:flex;flex-direction:column;gap:21px}
+  .cook-photo {width:100%}
+  .cook-photo img {aspect-ratio:1.55}
+  .cook-copy {width:100%}
+  .cook-copy h2 {margin:8px 0 15px}
+}
