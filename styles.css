@@ -35,6 +35,9 @@ svg {width:1.15em;height:1.15em;flex:none}
 .hero {background:#051e13;color:var(--cream);position:relative;overflow:hidden;isolation:isolate}
 .hero-art {position:absolute;inset:0 0 0 auto;width:66%;z-index:-3}
 .hero-art img {width:100%;height:100%;display:block;object-fit:cover;object-position:55% center}
+@media(min-width:671px) {
+  .hero-art {mask-image:linear-gradient(to right,transparent,#000 17%)}
+}
 .hero-shade {position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#092c1f 0%,#072619 28%,rgba(5,30,19,.97) 34%,rgba(5,30,19,.75) 39%,rgba(5,30,19,.03) 58%,transparent 66%)}
 .hero-inner {position:relative;min-height:clamp(510px,39vw,660px);display:flex;align-items:center;padding-block:44px 50px}
 .hero-copy {animation:hero-in .7s ease-out both}
