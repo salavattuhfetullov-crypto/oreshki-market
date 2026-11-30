@@ -137,8 +137,11 @@
   0%, 25% { opacity:0; }
   68%, 100% { opacity:1; }
 }
+@keyframes nut-page-leaves { from { opacity:1; } to { opacity:0; } }
+@keyframes nut-page-arrives { from { opacity:0; } to { opacity:1; } }
 @media (prefers-reduced-motion:no-preference) {
   :root { --nut-flight-duration:550ms; }
+  ::view-transition { background:#f7f3e7; }
   ::view-transition-group(nut-photo) {
     z-index:2; animation-duration:var(--nut-flight-duration);
     animation-timing-function:cubic-bezier(.36,.04,.16,1);
@@ -148,7 +151,8 @@
   }
   ::view-transition-old(nut-photo) { animation:none; }
   ::view-transition-new(nut-photo) { animation:nut-photo-arrives var(--nut-flight-duration) both; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration:210ms; }
+  ::view-transition-old(root) { animation:nut-page-leaves 130ms ease-in both; mix-blend-mode:normal; }
+  ::view-transition-new(root) { animation:nut-page-arrives 175ms 118ms ease-out both; mix-blend-mode:normal; }
 }
 @media (max-width:760px) { :root { --nut-flight-duration:430ms; } }
 @media(max-width:420px) {
