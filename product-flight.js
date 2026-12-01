@@ -86,15 +86,15 @@
   const root = document.documentElement;
   root.classList.add('nut-photo-landing');
   const unmask = () => root.classList.remove('nut-photo-landing');
-  // On slow loads show the normal product as soon as it is ready, without a late flight.
-  const paintDeadline = setTimeout(unmask, 450);
   window.addEventListener('pagehide', unmask, {once:true});
   document.addEventListener('DOMContentLoaded', async () => {
     const image = document.getElementById('nut-hero-photo');
     if (!image) { unmask(); return; }
+    // Budget the wait for the bitmap itself, independently of HTML parsing and stylesheets.
+    const paintDeadline = setTimeout(unmask, 450);
     try { await image.decode(); } catch { unmask(); return; }
+    finally { clearTimeout(paintDeadline); }
     if (!root.classList.contains('nut-photo-landing')) return;
-    clearTimeout(paintDeadline);
     unmask();
     window.removeEventListener('pagehide', unmask);
     if (!prefersMotion.matches || document.hidden) return;
